@@ -22,8 +22,8 @@ const route = useRoute()
 
 // The backend sets the access_token/refresh_token cookies directly on this
 // redirect (see google/callback in auth.controller.ts) — no token in the URL
-// to leak via browser history or access logs, so there's nothing to read
-// from route.query beyond is_new_user and, on failure, error.
+// to leak via browser history or access logs. Query may include is_new_user
+// (informational; new accounts already have role USER) or error on failure.
 onMounted(async () => {
   // googleLogin() rejected (e.g. role_not_selected/locked for a returning
   // user) — the controller redirects here with `error` instead of setting
@@ -44,12 +44,9 @@ onMounted(async () => {
     return
   }
 
-  const isNewUser = route.query.is_new_user === 'true'
-  if (isNewUser) {
-    await navigateTo({ path: '/auth/role-select', query: { is_new_user: 'true' } }, { replace: true })
-    return
-  }
-
+  // New Google accounts are created with role USER on the backend —
+  // is_new_user no longer routes to role-select. Legacy role-null
+  // accounts still arrive with error=role_not_selected above.
   await authStore.fetchProfile()
   if (authStore.isAuthenticated) {
     await navigateTo(resolvePostLoginRoute(authStore.user?.role), { replace: true })

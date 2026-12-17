@@ -32,13 +32,9 @@ export default defineNuxtRouteMiddleware(async (to) => {
     return navigateTo('/')
   }
 
-  // Backend issues a valid session cookie to a brand-new Telegram/Google
-  // sign-up before they've picked a role (they need it to reach role-select
-  // itself), and that cookie stays valid for days. A user who closes the tab
-  // mid-flow can otherwise land back on any non-role-gated page later and
-  // browse the whole site indefinitely without ever completing role-select.
-  // Catch that here once, globally, instead of every login entry point
-  // separately re-deriving "did this login actually get a role."
+  // Legacy Telegram/Google accounts (and email registrants who omitted role)
+  // can still have role null with a valid session cookie. Catch that here
+  // once, globally. New TG/GG sign-ups default to USER and skip this redirect.
   const roleSelectExempt = to.path === '/auth/role-select'
     || to.path === '/auth/callback'
     || to.path === '/auth/telegram-callback'

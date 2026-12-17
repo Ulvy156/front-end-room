@@ -69,7 +69,7 @@ File-based routing via `app/pages/`. Key routes:
 | `/auth/reset-password` | 3-step forgot/reset password | — |
 | `/auth/verify` | Standalone OTP verify (unverified account) | — |
 | `/auth/callback` | Google OAuth redirect handler | — |
-| `/auth/role-select` | Choose USER/LANDLORD after first OAuth/Telegram sign-up | — |
+| `/auth/role-select` | Finish role/password for legacy null-role or email accounts that omitted role (new TG/GG default to USER) | — |
 | `/admin` | Admin dashboard (stats, recent activity) | `admin` |
 | `/admin/users` | Manage users (create/edit via drawer) | `admin` |
 | `/admin/landlords` | Manage landlords & their properties | `admin` |
