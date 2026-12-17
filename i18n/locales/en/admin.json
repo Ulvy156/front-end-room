@@ -22,7 +22,8 @@
       "settings": "Settings",
       "logout": "Logout",
       "collapse": "Collapse sidebar",
-      "expand": "Expand sidebar"
+      "expand": "Expand sidebar",
+      "landlordRequests": "Landlord Requests"
     },
     "dashboard": {
       "retry": "Try again",
@@ -340,6 +341,29 @@
       "invalidJson": "Enter valid JSON.",
       "createSuccess": "Setting created.",
       "updateSuccess": "Setting updated."
+    },
+    "landlordRequests": {
+      "totalCount": "{n} pending requests",
+      "searchPlaceholder": "Search by name or email…",
+      "empty": "No landlord role requests right now.",
+      "showing": "Showing {from}–{to} of {total}",
+      "columns": {
+        "name": "User",
+        "role": "Role",
+        "requestedAt": "Requested",
+        "actions": "Actions"
+      },
+      "approveAction": "Approve",
+      "rejectAction": "Reject",
+      "approveTitle": "Approve landlord role",
+      "approveConfirm": "Upgrade {name} to landlord? This is one-way for the user — they cannot switch back to tenant themselves.",
+      "approveConfirmBtn": "Approve",
+      "approveSuccess": "User upgraded to landlord.",
+      "rejectTitle": "Reject landlord role request",
+      "rejectConfirm": "Reject {name}'s landlord request? They will stay a tenant and can request again later.",
+      "rejectConfirmBtn": "Reject",
+      "rejectSuccess": "Landlord request rejected.",
+      "actionConflict": "This request was already handled. The list has been refreshed."
     }
   }
 }

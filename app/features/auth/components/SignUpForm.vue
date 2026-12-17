@@ -96,40 +96,6 @@
                 </el-form-item>
             </div>
 
-            <!-- Role -->
-            <div class="space-y-1.5">
-                <span class="block text-sm font-medium text-slate-700">{{ t('auth.iAmA') }}</span>
-                <div class="grid grid-cols-2 gap-3">
-                    <button type="button" @click="role = 'USER'"
-                        :class="role === 'USER'
-                            ? 'border-emerald-500 bg-emerald-50 text-emerald-700'
-                            : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300'"
-                        class="flex flex-col items-center gap-y-1.5 rounded-xl border-2 p-3
-                               text-sm font-medium transition-all duration-150 cursor-pointer">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24"
-                            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                            stroke-linejoin="round">
-                            <circle cx="12" cy="8" r="4" />
-                            <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" />
-                        </svg>
-                        {{ t('auth.roleTenant') }}
-                    </button>
-                    <button type="button" @click="role = 'LANDLORD'"
-                        :class="role === 'LANDLORD'
-                            ? 'border-emerald-500 bg-emerald-50 text-emerald-700'
-                            : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300'"
-                        class="flex flex-col items-center gap-y-1.5 rounded-xl border-2 p-3
-                               text-sm font-medium transition-all duration-150 cursor-pointer">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24"
-                            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                            stroke-linejoin="round">
-                            <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
-                            <polyline points="9 22 9 12 15 12 15 22" />
-                        </svg>
-                        {{ t('auth.roleLandlord') }}
-                    </button>
-                </div>
-            </div>
         </div>
 
         <!-- Submit -->
@@ -158,7 +124,6 @@ export interface RegisterPayload {
     name: string
     email: string
     password: string
-    role: 'USER' | 'LANDLORD'
     phone?: string
 }
 
@@ -176,7 +141,6 @@ const { formRef, form, rules, isSubmitting, handleSubmit, setFieldError } = useF
     registerRules,
 )
 
-const role = ref<'USER' | 'LANDLORD'>('USER')
 
 // Avoid re-checking the same address on repeated blurs (e.g. tabbing through the form)
 let lastCheckedEmail = ''
@@ -225,7 +189,6 @@ const submit = handleSubmit(async () => {
             name: form.name.trim(),
             email: form.email,
             password: form.password,
-            role: role.value,
             ...(form.phone.trim() ? { phone: normalizePhoneNumber(form.phone) } : {}),
         }
         await api.post('/auth/register', payload)

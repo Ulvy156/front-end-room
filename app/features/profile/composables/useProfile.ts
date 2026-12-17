@@ -1,5 +1,5 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/vue-query'
-import type { ContactVisibility, DeletionRequestResult, NewPhone, UserProfile } from '../types/profile'
+import type { ContactVisibility, DeletionRequestResult, LandlordRequestResult, NewPhone, UserProfile } from '../types/profile'
 
 const PROFILE_KEY = ['profile']
 
@@ -133,5 +133,47 @@ export function useProfile() {
     },
   })
 
-  return { profile, isPending, isError, error, updateName, uploadAvatar, deleteAvatar, changePassword, updateContactVisibility, addPhone, deletePhone, requestDeletion, cancelDeletion }
+  const requestLandlord = useMutation({
+    mutationFn: async () => {
+      const { data } = await $axios.patch<LandlordRequestResult>('/user/me/landlord-request')
+      return data
+    },
+    onSuccess: (data) => {
+      queryClient.setQueryData(PROFILE_KEY, (old: UserProfile | undefined) =>
+        old ? { ...old, landlordRequestedAt: data.landlordRequestedAt } : old,
+      )
+    },
+  })
+
+  const cancelLandlordRequest = useMutation({
+    mutationFn: async () => {
+      const { data } = await $axios.delete<LandlordRequestResult>('/user/me/landlord-request')
+      return data
+    },
+    onSuccess: (data) => {
+      queryClient.setQueryData(PROFILE_KEY, (old: UserProfile | undefined) =>
+        old
+          ? { ...old, landlordRequestedAt: data?.landlordRequestedAt ?? null }
+          : old,
+      )
+    },
+  })
+
+  return {
+    profile,
+    isPending,
+    isError,
+    error,
+    updateName,
+    uploadAvatar,
+    deleteAvatar,
+    changePassword,
+    updateContactVisibility,
+    addPhone,
+    deletePhone,
+    requestDeletion,
+    cancelDeletion,
+    requestLandlord,
+    cancelLandlordRequest,
+  }
 }

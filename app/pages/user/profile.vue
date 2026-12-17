@@ -6,6 +6,7 @@ import ChangePassword from '~/features/profile/components/change-password.vue'
 import ContactVisibility from '~/features/profile/components/contact-visibility.vue'
 import PhoneManagement from '~/features/profile/components/phone-management.vue'
 import DeleteAccount from '~/features/profile/components/delete-account.vue'
+import BecomeLandlord from '~/features/profile/components/become-landlord.vue'
 import BaseSkeleton from '~/components/ui/BaseSkeleton.vue'
 import BaseEmpty from '~/components/ui/BaseEmpty.vue'
 import BaseIcon from '~/components/ui/BaseIcon.client.vue'
@@ -38,6 +39,8 @@ const {
   deletePhone,
   requestDeletion,
   cancelDeletion,
+  requestLandlord,
+  cancelLandlordRequest,
 } = useProfile()
 
 useSeoMeta({
@@ -158,6 +161,16 @@ const joinedLabel = computed(() =>
               <p class="mt-1 text-sm text-gray-500">{{ $t('profile.info.description') }}</p>
               <div class="mt-6">
                 <ProfileInfo :profile="profile" :update-mutation="updateName" />
+              </div>
+              <div
+                v-if="profile.role === Role.USER"
+                class="mt-8 border-t border-gray-100 pt-6"
+              >
+                <BecomeLandlord
+                  :profile="profile"
+                  :request-mutation="requestLandlord"
+                  :cancel-mutation="cancelLandlordRequest"
+                />
               </div>
               <div v-can="'landlord'" class="mt-8 border-t border-gray-100 pt-6">
                 <h3 class="mb-4 text-sm font-semibold text-gray-900">{{ $t('profile.phones.title') }}</h3>
