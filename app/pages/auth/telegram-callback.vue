@@ -52,10 +52,9 @@ onMounted(async () => {
         hash: String(hash),
       },
     )
-    if (data.is_new_user) {
-      await navigateTo({ path: '/auth/role-select', query: { is_new_user: 'true' } }, { replace: true })
-      return
-    }
+    // New Telegram accounts are created with role USER on the backend —
+    // same landing as a returning user. Legacy role-null accounts still
+    // hit role_not_selected below and go to role-select.
     authStore.setUser(data.user)
     if (authStore.isAuthenticated) {
       await navigateTo(resolvePostLoginRoute(authStore.user?.role), { replace: true })
