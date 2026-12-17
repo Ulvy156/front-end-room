@@ -25,7 +25,8 @@
       "phone": "Phone",
       "edit": "Edit",
       "nameRequired": "Name is required",
-      "updateSuccess": "Name updated."
+      "updateSuccess": "Name updated.",
+      "description": "Your public name and account details."
     },
     "phones": {
       "title": "Phone Numbers",
@@ -78,6 +79,14 @@
       "pendingBanner": "Account deletion requested you can cancel until {date}.",
       "cancelRequestBtn": "Cancel Request",
       "cancelSuccess": "Account deletion request cancelled."
+    },
+    "subtitle": "Manage how you appear and who can reach you.",
+    "nav": {
+      "label": "Profile sections",
+      "account": "Account",
+      "privacy": "Privacy",
+      "security": "Security",
+      "danger": "Danger zone"
     }
   }
 }
