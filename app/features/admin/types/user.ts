@@ -53,3 +53,18 @@ export interface DeletionRequestListResponse {
   items: DeletionRequestItem[]
   meta: UserListMeta
 }
+
+export interface LandlordRequestItem {
+  id: string
+  name: string
+  email: string
+  role: Role
+  imgUrl: string | null
+  createdAt: string
+  landlordRequestedAt: string
+}
+
+export interface LandlordRequestListResponse {
+  items: LandlordRequestItem[]
+  meta: UserListMeta
+}

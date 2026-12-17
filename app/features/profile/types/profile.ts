@@ -37,8 +37,13 @@ export interface UserProfile {
   hasPassword: boolean
   deletionRequestedAt: string | null
   deletionScheduledFor: string | null
+  landlordRequestedAt: string | null
 }
 
 export interface DeletionRequestResult extends UserProfile {
+  message: string
+}
+
+export interface LandlordRequestResult extends UserProfile {
   message: string
 }
