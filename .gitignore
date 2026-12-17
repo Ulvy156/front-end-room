@@ -24,3 +24,7 @@ logs
 !.env.example-e 
 # Local graphify knowledge graph
 graphify-out/
+
+# Local AI/tool caches
+.serena/
+.tokenade/
