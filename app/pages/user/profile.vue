@@ -48,16 +48,27 @@ useSeoMeta({
   robots: 'noindex',
 })
 
-type SectionId = 'account' | 'privacy' | 'security' | 'danger'
+type SectionId = 'account' | 'landlord' | 'privacy' | 'security' | 'danger'
 
 const activeSection = ref<SectionId>('account')
 
-const sections: { id: SectionId; labelKey: string; icon: string }[] = [
-  { id: 'account', labelKey: 'profile.nav.account', icon: 'user' },
-  { id: 'privacy', labelKey: 'profile.nav.privacy', icon: 'eye' },
-  { id: 'security', labelKey: 'profile.nav.security', icon: 'lock' },
-  { id: 'danger', labelKey: 'profile.nav.danger', icon: 'alert-triangle' },
-]
+const sections = computed(() => {
+  const items: { id: SectionId; labelKey: string; icon: string }[] = [
+    { id: 'account', labelKey: 'profile.nav.account', icon: 'user' },
+    { id: 'privacy', labelKey: 'profile.nav.privacy', icon: 'eye' },
+    { id: 'security', labelKey: 'profile.nav.security', icon: 'lock' },
+    { id: 'danger', labelKey: 'profile.nav.danger', icon: 'alert-triangle' },
+  ]
+  // Tenants only — landlords are redirected to /landlord/settings by middleware.
+  if (profile.value?.role === Role.USER) {
+    items.splice(1, 0, {
+      id: 'landlord',
+      labelKey: 'profile.nav.landlord',
+      icon: 'building-2',
+    })
+  }
+  return items
+})
 
 const joinedLabel = computed(() =>
   profile.value?.createdAt ? dayjs(profile.value.createdAt).format('MMMM D, YYYY') : '',
@@ -162,16 +173,6 @@ const joinedLabel = computed(() =>
               <div class="mt-6">
                 <ProfileInfo :profile="profile" :update-mutation="updateName" />
               </div>
-              <div
-                v-if="profile.role === Role.USER"
-                class="mt-8 border-t border-gray-100 pt-6"
-              >
-                <BecomeLandlord
-                  :profile="profile"
-                  :request-mutation="requestLandlord"
-                  :cancel-mutation="cancelLandlordRequest"
-                />
-              </div>
               <div v-can="'landlord'" class="mt-8 border-t border-gray-100 pt-6">
                 <h3 class="mb-4 text-sm font-semibold text-gray-900">{{ $t('profile.phones.title') }}</h3>
                 <PhoneManagement
@@ -180,6 +181,18 @@ const joinedLabel = computed(() =>
                   :delete-mutation="deletePhone"
                 />
               </div>
+            </div>
+
+            <div
+              v-else-if="activeSection === 'landlord'"
+              key="landlord"
+              class="rounded-2xl border border-gray-200/80 bg-white p-5 sm:p-6"
+            >
+              <BecomeLandlord
+                :profile="profile"
+                :request-mutation="requestLandlord"
+                :cancel-mutation="cancelLandlordRequest"
+              />
             </div>
 
             <div

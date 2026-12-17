@@ -86,20 +86,24 @@
       "account": "Account",
       "privacy": "Privacy",
       "security": "Security",
-      "danger": "Danger zone"
+      "danger": "Danger zone",
+      "landlord": "Become a landlord"
     },
     "becomeLandlord": {
       "title": "Become a landlord",
-      "subtitle": "Request to post properties on RokPteah. An admin must approve your request.",
+      "description": "Only landlord accounts can post property listings. If you want to list a room or property on RokPteah, request an upgrade below. An admin will review your request before you can start posting.",
+      "step1": "Submit a request to become a landlord from this page.",
+      "step2": "An admin reviews and approves your request.",
+      "step3": "Once approved, you can post and manage properties from the landlord dashboard.",
       "irreversibleHint": "This upgrade can only be done once. After approval you cannot switch back to a tenant account.",
-      "button": "Request landlord role",
+      "button": "Request to become a landlord",
       "confirmTitle": "Request landlord role?",
-      "confirmWarning": "This is a one-time upgrade. After an admin approves, you cannot change your role back to tenant. Continue?",
+      "confirmWarning": "After an admin approves, you will be able to post properties. This upgrade is one-time — you cannot switch back to a tenant account yourself. Continue?",
       "confirmSubmit": "Submit request",
       "cancelBtn": "Cancel",
       "requestSuccess": "Landlord role request submitted.",
-      "pendingTitle": "Landlord request pending",
-      "pendingBanner": "Your request is waiting for admin review. You can cancel it until it is approved.",
+      "pendingTitle": "Request pending review",
+      "pendingBanner": "Your request is waiting for an admin. You can cancel it until it is approved.",
       "cancelRequestBtn": "Cancel request",
       "cancelSuccess": "Landlord role request cancelled."
     }
