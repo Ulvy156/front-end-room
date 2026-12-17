@@ -88,15 +88,15 @@ const joinedLabel = computed(() =>
             {{ $t('profile.subtitle') }}
           </p>
 
-          <div class="mt-8 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-            <div class="min-w-0 flex-1">
-              <ProfileAvatar
-                :img-url="profile.imgUrl"
-                :name="profile.name"
-                :upload-mutation="uploadAvatar"
-                :delete-mutation="deleteAvatar"
-              />
-              <div class="mt-4">
+          <div class="mt-8">
+            <ProfileAvatar
+              variant="hero"
+              :img-url="profile.imgUrl"
+              :name="profile.name"
+              :upload-mutation="uploadAvatar"
+              :delete-mutation="deleteAvatar"
+            >
+              <div class="min-w-0">
                 <h2 class="truncate text-xl font-semibold text-gray-900 sm:text-2xl">
                   {{ profile.name }}
                 </h2>
@@ -108,7 +108,7 @@ const joinedLabel = computed(() =>
                   </span>
                 </div>
               </div>
-            </div>
+            </ProfileAvatar>
           </div>
         </div>
       </header>
